@@ -916,8 +916,8 @@ ipmi::RspType<uint8_t> setMgmntCtrlIdStr(ipmi::Context::ptr& ctx,
                                          uint8_t offset, uint8_t count,
                                          std::vector<char> data)
 {
-    if ((offset > dcmi::maxCtrlIdStrLen) || (count > dcmi::maxBytes) ||
-        ((offset + count) > dcmi::maxCtrlIdStrLen))
+    if ((offset > dcmi::maxCtrlIdStrLen) || (!count) ||
+        (count > dcmi::maxBytes) || ((offset + count) > dcmi::maxCtrlIdStrLen))
     {
         return ipmi::responseParmOutOfRange();
     }
