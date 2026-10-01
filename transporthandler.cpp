@@ -275,6 +275,22 @@ void createIfAddr(sdbusplus::bus_t& bus, const ChannelParams& params,
     bus.call_noreply(newreq);
 }
 
+/** @brief Rejects non-unicast and loopback addresses
+ *
+ *  @param[in] address - The address to validate
+ */
+template <typename Addr>
+bool isValidIfAddr(Addr address)
+{
+    if (!address.isUnicast() || address.isLoopback())
+    {
+        lg2::error("Invalid IP address {NET_IP}", "NET_IP",
+                   stdplus::toStr(address));
+        return false;
+    }
+    return true;
+}
+
 /** @brief Trivial helper for getting the IPv4 address from getIfAddrs()
  *
  *  @param[in] bus    - The bus object used for lookups
@@ -322,7 +338,7 @@ auto getIfAddr4(sdbusplus::bus_t& bus, const ChannelParams& params)
  *  @param[in] address - The new address if specified
  *  @param[in] prefix  - The new address prefix if specified
  */
-void reconfigureIfAddr4(sdbusplus::bus_t& bus, const ChannelParams& params,
+bool reconfigureIfAddr4(sdbusplus::bus_t& bus, const ChannelParams& params,
                         std::optional<stdplus::In4Addr> address,
                         std::optional<uint8_t> prefix)
 {
@@ -338,14 +354,22 @@ void reconfigureIfAddr4(sdbusplus::bus_t& bus, const ChannelParams& params,
     {
         addr = ifaddr->address;
         fallbackPrefix = ifaddr->prefix;
-        deleteObjectIfExists(bus, params.service, ifaddr->path);
     }
     addr = address.value_or(addr);
+    if (addr != stdplus::In4Addr{} && !isValidIfAddr(addr))
+    {
+        return false;
+    }
+    if (ifaddr)
+    {
+        deleteObjectIfExists(bus, params.service, ifaddr->path);
+    }
     if (addr != stdplus::In4Addr{})
     {
         createIfAddr<AF_INET>(bus, params, addr,
                               prefix.value_or(fallbackPrefix));
     }
+    return true;
 }
 
 template <int family>
@@ -865,7 +889,10 @@ RspType<> setLanInt(Context::ptr ctx, uint4_t channelBits, uint4_t reserved1,
             }
             auto ip = unpackT<stdplus::In4Addr>(req);
             unpackFinal(req);
-            channelCall<reconfigureIfAddr4>(channel, ip, std::nullopt);
+            if (!channelCall<reconfigureIfAddr4>(channel, ip, std::nullopt))
+            {
+                return responseInvalidFieldRequest();
+            }
             return responseSuccess();
         }
         case LanParam::IPSrc:
@@ -923,7 +950,10 @@ RspType<> setLanInt(Context::ptr ctx, uint4_t channelBits, uint4_t reserved1,
                 return responseInvalidFieldRequest();
             }
             unpackFinal(req);
-            channelCall<reconfigureIfAddr4>(channel, std::nullopt, pfx);
+            if (!channelCall<reconfigureIfAddr4>(channel, std::nullopt, pfx))
+            {
+                return responseInvalidFieldRequest();
+            }
             return responseSuccess();
         }
         case LanParam::Gateway1:
@@ -1033,6 +1063,10 @@ RspType<> setLanInt(Context::ptr ctx, uint4_t channelBits, uint4_t reserved1,
                     prefix > MAX_IPV6_PREFIX_LENGTH)
                 {
                     return responseParmOutOfRange();
+                }
+                if (!isValidIfAddr(ip))
+                {
+                    return responseInvalidFieldRequest();
                 }
                 channelCall<reconfigureIfAddr6>(channel, set, ip, prefix);
             }
