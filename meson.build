@@ -267,7 +267,11 @@ storage_cmds_src = []
 if get_option('dynamic-sensors').disabled() and not get_option(
     'dynamic-storages-only',
 ).disabled()
-    storage_cmds_src = ['dbus-sdr/storagecommands.cpp', 'dbus-sdr/sdrutils.cpp']
+    storage_cmds_src = [
+        'dbus-sdr/storagecommands.cpp',
+        'dbus-sdr/sdrutils.cpp',
+        'dbus-sdr/fruwrite.cpp',
+    ]
 endif
 
 openpower_cmds_src = []
