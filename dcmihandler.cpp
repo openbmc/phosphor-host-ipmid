@@ -14,9 +14,11 @@
 #include <xyz/openbmc_project/Network/EthernetInterface/server.hpp>
 #include <xyz/openbmc_project/Sensor/Value/common.hpp>
 
+#include <algorithm>
 #include <bitset>
 #include <cmath>
 #include <fstream>
+#include <utility>
 #include <variant>
 
 using namespace phosphor::logging;
@@ -916,7 +918,7 @@ ipmi::RspType<uint8_t> setMgmntCtrlIdStr(ipmi::Context::ptr& ctx,
     {
         return ipmi::responseParmOutOfRange();
     }
-    if (data.size() != count)
+    if (count == 0 || data.size() != count)
     {
         return ipmi::responseReqDataLenInvalid();
     }
@@ -931,13 +933,31 @@ ipmi::RspType<uint8_t> setMgmntCtrlIdStr(ipmi::Context::ptr& ctx,
         return ipmi::responseParmOutOfRange();
     }
 
+    /* The identifier is a C string end to end: a NUL before the final
+     * byte would be lost when the spliced value crosses the D-Bus
+     * string type (marshalled via strlen), so the written value would
+     * not equal the value a subsequent read returns. The terminal NUL
+     * has already been stripped above, so any NUL left here is an
+     * interior one. */
+    if (std::find(data.begin(), data.end(), '\0') != data.end())
+    {
+        return ipmi::responseReqDataLenInvalid();
+    }
+
+    /* A multi-part write is buffered until its terminal write: hostnamed
+     * validates HostName as a whole and rejects a label that ends in '-',
+     * so committing each part could fail a valid name. The buffer belongs
+     * to the session that last wrote to it; a write from another session
+     * starts from the current hostname, not from that session's bytes. */
     static std::string hostname{};
+    static std::pair<int, uint32_t> owner{};
+    const std::pair<int, uint32_t> session{ctx->channel, ctx->sessionId};
     // Do not reuse stale partial data on offset-0 writes.
     if (offset == 0)
     {
         hostname.clear();
     }
-    else if (hostname.empty())
+    else if (hostname.empty() || owner != session)
     {
         /* read old ctrlIdStr */
         std::optional<std::string> hostnameResp = dcmi::getHostName(ctx);
@@ -947,6 +967,7 @@ ipmi::RspType<uint8_t> setMgmntCtrlIdStr(ipmi::Context::ptr& ctx,
         }
         hostname = hostnameResp.value();
     }
+    owner = session;
 
     if (offset > hostname.size())
     {
@@ -960,10 +981,12 @@ ipmi::RspType<uint8_t> setMgmntCtrlIdStr(ipmi::Context::ptr& ctx,
     // do the update if this is the last write
     if (terminalWrite)
     {
+        // Empty the buffer before the D-Bus call yields, so a write that
+        // another session starts in the meantime keeps its own bytes.
+        const std::string newHostname = std::exchange(hostname, {});
         boost::system::error_code ec = ipmi::setDbusProperty(
             ctx, dcmi::networkServiceName, dcmi::networkConfigObj,
-            dcmi::networkConfigIntf, dcmi::hostNameProp, hostname);
-        hostname.clear();
+            dcmi::networkConfigIntf, dcmi::hostNameProp, newHostname);
         if (ec.value())
         {
             return ipmi::responseUnspecifiedError();
