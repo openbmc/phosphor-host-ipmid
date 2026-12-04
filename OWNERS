@@ -33,11 +33,11 @@
 
 owners:
 - liuxiwei@ieisystem.com
+- saipavann@ami.com
 - vernon.mauery@gmail.com
 
 reviewers:
 - ratankgupta31@gmail.com
-- saipavann@ami.com
 
 matchers:
 - partial_regex: oem/example
