@@ -916,7 +916,8 @@ ipmi::RspType<uint8_t> setMgmntCtrlIdStr(ipmi::Context::ptr& ctx,
     {
         return ipmi::responseParmOutOfRange();
     }
-    if (data.size() != count)
+    // count == 0 would make data.back() undefined behavior below
+    if (count == 0 || data.size() != count)
     {
         return ipmi::responseReqDataLenInvalid();
     }
