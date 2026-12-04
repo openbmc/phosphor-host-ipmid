@@ -920,6 +920,11 @@ ipmi::RspType<uint8_t> setMgmntCtrlIdStr(ipmi::Context::ptr& ctx,
     {
         return ipmi::responseReqDataLenInvalid();
     }
+    if (count == 0)
+    {
+        // count == 0 would make data.back() undefined behavior below
+        return ipmi::responseReqDataLenInvalid();
+    }
     bool terminalWrite{data.back() == '\0'};
     if (terminalWrite)
     {
