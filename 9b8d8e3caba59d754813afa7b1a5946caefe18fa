@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b75d98_80fe0a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002977
+      },
+      "writtenOn": "2026-12-06T12:52:03Z",
+      "side": 1,
+      "message": "Hi @thu@os.amperecomputing.com\n\nThis change is no longer needed.\nhttps://gerrit.openbmc.org/c/openbmc/phosphor-host-ipmid/+/82358 now creates the bootstrap account as a Redfish-only account directly through phosphor-user-manager, without an IPMI user slot, and does not use these user_channel APIs.\n\nCould you please abandon it?",
+      "revId": "9b8d8e3caba59d754813afa7b1a5946caefe18fa",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
