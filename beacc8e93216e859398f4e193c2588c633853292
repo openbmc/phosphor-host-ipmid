@@ -50,6 +50,23 @@
       "message": "@vernon.mauery@gmail.com\nhttps://gerrit.openbmc.org/c/openbmc/phosphor-host-ipmid/+/82358\n\nThanks agreed. I\u0027ve updated 82358 (patch set 31) so it no longer uses IPMI user IDs or this change: the bootstrap account is now created by name through phosphor-user-manager, and the user_channel code is left unchanged. This change is therefore no longer needed.",
       "revId": "beacc8e93216e859398f4e193c2588c633853292",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e09442_a3ccb27b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002977
+      },
+      "writtenOn": "2026-12-06T12:50:13Z",
+      "side": 1,
+      "message": "Hi @thu@os.amperecomputing.com\n\nThis change is no longer needed. \nhttps://gerrit.openbmc.org/c/openbmc/phosphor-host-ipmid/+/82358 now creates the bootstrap account as a Redfish-only account directly through phosphor-user-manager, without an IPMI user slot, and does not use these user_channel APIs.\n\nCould you please abandon it?",
+      "revId": "beacc8e93216e859398f4e193c2588c633853292",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
