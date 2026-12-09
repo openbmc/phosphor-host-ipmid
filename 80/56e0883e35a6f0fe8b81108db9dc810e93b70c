@@ -1,0 +1,11 @@
+Code-Review+2: Vernon Mauery <vernon.mauery@gmail.com>
+Code-Review+1: rashidmp <rashidmp@ami.com>
+Code-Review+1: Vijaysankar Ravi <vijaysankarr@ami.com>
+Code-Review+1: George Liu <liuxiwei@ieisystem.com>
+Verified+1: OpenBMC CI <openbmcbump-ci@yahoo.com>
+Submitted-by: Vernon Mauery <vernon.mauery@gmail.com>
+Submitted-at: Wed, 09 Dec 2026 23:22:45 +0000
+Reviewed-on: https://gerrit.openbmc.org/c/openbmc/phosphor-host-ipmid/+/98070
+Comments-Total: 2
+Project: openbmc/phosphor-host-ipmid
+Branch: refs/heads/master
