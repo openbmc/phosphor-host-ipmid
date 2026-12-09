@@ -16,6 +16,23 @@
       "message": "Thanks for your contributions and active reviews! +1 from my side, leaving the final decision to @vernon.mauery@gmail.com.",
       "revId": "f955eec1ec7810610b54d29bbd6be25bbc3f0851",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cb50c0_91566c92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000163
+      },
+      "writtenOn": "2026-12-09T23:22:40Z",
+      "side": 1,
+      "message": "@saipavann@ami.com, thanks for you contributions. Frankly, I care more about your code review history than your code contribution history, since that is mostly what maintaining is (reviewing others code). You have a strong history of that, which is valuable to the community.",
+      "revId": "f955eec1ec7810610b54d29bbd6be25bbc3f0851",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
