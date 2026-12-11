@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95b851f_0caf228c",
+        "filename": "dcmihandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1002762
+      },
+      "writtenOn": "2026-12-11T11:44:23Z",
+      "side": 1,
+      "message": "CLGTM\n\nNit: suggest applying the same count validation to \ngetMgmntCtrlIdStr() for API consistency.",
+      "range": {
+        "startLine": 920,
+        "startChar": 0,
+        "endLine": 920,
+        "endChar": 79
+      },
+      "revId": "f35d01e7ab42c60b5081541d17d654ab53e6bb60",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
