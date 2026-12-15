@@ -67,6 +67,23 @@
       "message": "Gentile Reminder For Review",
       "revId": "39bf65508a84d80bbbf1b3e8db3e50805d72e3f8",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dae823a_8645f51b",
+        "filename": "globalhandler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002754
+      },
+      "writtenOn": "2026-12-15T13:07:10Z",
+      "side": 1,
+      "message": "According to the IPMI spec, Warm Reset should clear communication state such as sequence-number tracking without changing interface configuration. https://gerrit.openbmc.org/c/openbmc/openbmc/+/89674 binds only phosphor-ipmi-host.service to this target. should Warm Reset also clear the LAN session state in netipmid?",
+      "revId": "39bf65508a84d80bbbf1b3e8db3e50805d72e3f8",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
