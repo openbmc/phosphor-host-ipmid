@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd13aec4_cc0f9200",
+        "filename": "dbus-sdr/meson.build",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1003195
+      },
+      "writtenOn": "2026-12-16T12:00:01Z",
+      "side": 1,
+      "message": "Could we also add fruwrite.cpp to storage_cmds_src in the top-level Meson file? When dynamic sensors are disabled and dynamic-storage-only is enabled, storagecommands.cpp is built into libipmi20, but this new source is omitted. The build succeeds, but libipmi20 fails to load because processFruWrite is undefined.",
+      "revId": "99e72a8cbf54058a345ae11e509b98280fdaf251",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
