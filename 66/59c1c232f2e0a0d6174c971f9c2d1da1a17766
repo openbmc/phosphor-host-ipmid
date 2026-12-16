@@ -1,0 +1,11 @@
+Verified+1: OpenBMC CI <openbmcbump-ci@yahoo.com>
+Code-Review+1: Nagavarapu Sai Pavan <saipavann@ami.com>
+Code-Review+2: George Liu <liuxiwei@ieisystem.com>
+Code-Review+1: Tan Siewert <tan@siewert.io>
+Code-Review+1: rashidmp <rashidmp@ami.com>
+Submitted-by: George Liu <liuxiwei@ieisystem.com>
+Submitted-at: Wed, 16 Dec 2026 00:50:54 +0000
+Reviewed-on: https://gerrit.openbmc.org/c/openbmc/phosphor-host-ipmid/+/95211
+Comments-Total: 2
+Project: openbmc/phosphor-host-ipmid
+Branch: refs/heads/master
