@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27eb327_295247a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000163
+      },
+      "writtenOn": "2026-12-18T22:38:39Z",
+      "side": 1,
+      "message": "Nothing covers the all-zero-offsets case, where any write returns atEnd\u003dtrue once the buffer is at least 8 bytes. Basically, there isn\u0027t sufficient code to keep from writing an all zero FRU that is 9 bytes long. This was an existing bug in the prior code, so I am not saying to fix it in this set, but it would be good to add some header validation so that some minor FRU validation could be done. And then some tests to ensure that the validation is working as expected.",
+      "revId": "84361e8662636c08531ed6923765f742c4ef15d7",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
